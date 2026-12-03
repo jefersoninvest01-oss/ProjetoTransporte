@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="TransLog Express — Transporte rodoviário, rodofluvial e gestão inteligente de frotas em todo o Brasil.">
+    <title>TransLog Express | Logística de Alta Performance & Gestão de Frota</title>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet">
+
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+
+    <a href="https://wa.me/5571984765758?text=Quero%20saber%20mais%20sobre%20os%20servi%C3%A7os%20!" target="_blank"
+        rel="noopener noreferrer" class="whatsapp-float" aria-label="Fale conosco via WhatsApp">
+        <svg viewBox="0 0 32 32" fill="currentColor">
+            <path
+                d="M16 2a13.9 13.9 0 0 0-12 21.1L2 30l7.1-1.9A13.9 13.9 0 1 0 16 2zm0 25.5a11.5 11.5 0 0 1-5.9-1.6l-.4-.3-4.4 1.2 1.2-4.3-.3-.5A11.6 11.6 0 1 1 16 27.5zm6.4-8.7c-.3-.2-2-.1-2.3.1s-.6.3-.9.6-.5.4-.8.4-.6-.2-1.3-.8c-.8-.7-1.5-1.6-1.8-2.1s0-.8.2-1.2.4-.5.6-.7.2-.4.3-.6a2.4 2.4 0 0 0 0-.8c-.1-.2-.9-2.2-1.2-3s-.6-.7-.8-.7h-.7a1.4 1.4 0 0 0-1 .5 4.3 4.3 0 0 0-1.3 3.2 7.5 7.5 0 0 0 1.6 4 17.2 17.2 0 0 0 6.6 5.8c.9.4 1.6.6 2.2.4a3.5 3.5 0 0 0 2.3-1.6 2.9 2.9 0 0 0 .2-1.6c-.1-.2-.3-.3-.7-.5z" />
+        </svg>
+        <span class="whatsapp-tooltip">Falar com Jeferson (WhatsApp)</span>
+    </a>
+
+
+    <header class="header">
+        <div class="container header-content">
+            <a href="#inicio" class="logo">
+                Trans<span>Log</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir Menu">☰</button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#inicio">Início</a>
+                <a href="#rastreio">Rastreio Satelital</a>
+                <a href="#servicos">Operações</a>
+                <a href="#simulador">Simulador Cartográfico</a>
+                <a href="#contato">Fale Conosco</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="inicio" class="hero">
+            <div class="container hero-content">
+                <div class="selo-destaque">
+                    <div class="selo-icon">🏆</div>
+                    <div class="selo-text">
+                        <strong>PRÊMIO TOP LOGÍSTICA 2026</strong>
+                        <span>Destaque Ouro em Gestão Inteligente e Monitoramento Rodoviário</span>
+                    </div>
+                </div>
+
+                <h1>Logística de luxo e precisão conectando todo o Brasil.</h1>
+                <p>Operação rodoviária e rodofluvial de alta performance com telemetria contínua, seguro integral de
+                    carga e traçado de rotas em tempo real.</p>
+                <div class="hero-buttons">
+                    <a href="#simulador" class="btn-primary">⚡ Simular Rota no Mapa Real</a>
+                    <a href="https://wa.me/5571984765758?text=Quero%20saber%20mais%20sobre%20os%20servi%C3%A7os%20!"
+                        target="_blank" class="btn-secondary">Falar no WhatsApp</a>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="rastreio" class="rastreio-bar">
+            <div class="container rastreio-box">
+                <div class="rastreio-info">
+                    <h2>Rastreamento em Tempo Real</h2>
+                    <p>Códigos ativos para teste: <strong>TL1001BR</strong> ou <strong>TL2026BA</strong></p>
+                </div>
+
+                <div class="rastreio-form">
+                    <input type="text" id="codigo-rastreio" placeholder="Digite o código (Ex: TL1001BR)">
+                    <button type="button" class="btn-primary" onclick="executarRastreio()">Rastrear</button>
+                </div>
+
+                <div id="resultado-rastreio" class="rastreio-status" style="display: none;"></div>
+            </div>
+        </section>
+
+
+        <section id="simulador" class="simulador-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">Malha Cartográfica OpenStreetMap + Roteamento OSRM</span>
+                    <h2 class="section-title">Simulador de Rotas Reais & Custos Operacionais</h2>
+                    <p class="section-subtitle">Traçado geográfico real sobre as rodovias federais (BRs) e hidrovias
+                        fluviais com cálculo exato de asfalto.</p>
+                </div>
+
+                <div class="simulador-layout">
+
+
+                    <div class="simulador-form-card">
+                        <div class="modal-selector">
+                            <button type="button" id="btnModalRodoviario" class="btn-modal active"
+                                onclick="trocarModal('rodoviario')">
+                                🚛 Modal Terrestre (BRs Reais)
+                            </button>
+                            <button type="button" id="btnModalFluvial" class="btn-modal"
+                                onclick="trocarModal('fluvial')">
+                                🚢 Modal Rodofluvial (Portos)
+                            </button>
+                        </div>
+
+                        <form id="formCalculo" onsubmit="event.preventDefault(); processarCalculo();">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label id="lblOrigem" for="selectOrigem">Cidade de Origem</label>
+                                    <select id="selectOrigem" required onchange="tracarRotaReal()"></select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label id="lblDestino" for="selectDestino">Cidade de Destino</label>
+                                    <select id="selectDestino" required onchange="tracarRotaReal()"></select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="pesoCarga">Peso Total da Carga (kg)</label>
+                                    <input type="number" id="pesoCarga" value="1500" min="1" step="any" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="valorCarga">Valor Declarado na NF (R$)</label>
+                                    <input type="number" id="valorCarga" value="38000" min="100" step="any" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tipoVeiculo">Perfil Operacional</label>
+                                <select id="tipoVeiculo">
+                                    <option value="padrao">Carga Geral Fracionada (LTL Express)</option>
+                                    <option value="dedicado">Carga Lotação Exclusiva (FTL Dedicado +35%)</option>
+                                    <option value="refrigerado">Carga Climatizada / Farmacêutica (+50%)</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn-primary btn-block">⚡ Gerar Extrato Tarifário
+                                Oficial</button>
+                        </form>
+                    </div>
+
+
+                    <div class="mapa-container-box">
+                        <div class="mapa-hud">
+                            <span class="hud-item" id="hudModal">MODAL: RODOVIÁRIO (ROTA REAL BR)</span>
+                            <span class="hud-item" id="hudKm">TRAÇANDO ASFALTO...</span>
+                            <span class="hud-item status-live">● GPS ATIVO</span>
+                        </div>
+                        <div id="mapaLogistica"></div>
+                    </div>
+
+                </div>
+
+
+                <div id="extratoResultado" class="extrato-box" style="display: none;">
+                    <div class="extrato-grid">
+
+                        <div class="extrato-telemetria">
+                            <span class="badge">Telemetria de Trânsito</span>
+                            <h3 id="resTituloRota">São Paulo (SP) ➔ Salvador (BA)</h3>
+
+                            <div class="telemetria-cards">
+                                <div class="tele-card">
+                                    <span>Distância Real</span>
+                                    <strong id="cardDistancia">0 km</strong>
+                                </div>
+                                <div class="tele-card">
+                                    <span>Tempo Médio</span>
+                                    <strong id="cardTempo">0 horas</strong>
+                                </div>
+                                <div class="tele-card">
+                                    <span>Pedágios / Eclusas</span>
+                                    <strong id="cardPedagios">0 postos</strong>
+                                </div>
+                                <div class="tele-card">
+                                    <span>Compensação Ambiental</span>
+                                    <strong id="cardCarbono" style="color: var(--neon-green);">100% Compensado</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="extrato-financeiro">
+                            <h4>Demonstrativo Tarifário Oficial</h4>
+                            <table class="tabela-custos">
+                                <tbody>
+                                    <tr>
+                                        <td>Frete Peso Operacional:</td>
+                                        <td class="text-right" id="valFretePeso">R$ 0,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Seguro de Carga Ad Valorem (0,30%):</td>
+                                        <td class="text-right" id="valAdVal">R$ 0,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Taxa GRIS (Gerenciamento de Risco):</td>
+                                        <td class="text-right" id="valGris">R$ 0,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Pedágios / Taxas Portuárias:</td>
+                                        <td class="text-right" id="valTaxas">R$ 0,00</td>
+                                    </tr>
+                                    <tr class="linha-total">
+                                        <td>VALOR TOTAL DO FRETE:</td>
+                                        <td class="text-right" id="valTotalFinal">R$ 0,00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <form class="form-disparo-email" action="https://api.web3forms.com/submit" method="POST">
+                                <input type="hidden" name="access_key" value="47b2d5b5-74e0-4f42-8499-b7408c00efed">
+                                <input type="hidden" name="subject" value="Nova Cotação de Frete Gerada - TransLog">
+                                <input type="hidden" name="detalhes_da_rota" id="hiddenCotacaoDados" value="">
+
+                                <div class="form-row">
+                                    <input type="text" name="nome" placeholder="Seu Nome / Razão Social" required>
+                                    <input type="email" name="email" placeholder="Seu melhor e-mail" required>
+                                </div>
+                                <button type="submit" class="btn-primary btn-block">📩 Formalizar e Receber Proposta no
+                                    E-mail</button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <section id="servicos" class="servicos">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">Capilaridade Logística</span>
+                    <h2 class="section-title">Modalidades de Transporte</h2>
+                    <p class="section-subtitle">Dimensionamento de veículos pesados para atender indústrias, e-commerces
+                        e atacadistas em todo o território nacional.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <article class="card">
+                        <div class="card-icon">📦</div>
+                        <h3>Carga Fracionada (LTL)</h3>
+                        <p>Consolidação diária entre capitais e polos do interior. Ideal para remessas de 10 kg a 3.000
+                            kg com custo otimizado por espaço.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon">🚛</div>
+                        <h3>Carga Lotação (FTL)</h3>
+                        <p>Veículo exclusivo (VUC, Toco, Truck ou Carreta) direto da coleta até a descarga final, sem
+                            transbordos intermediários.</p>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon">🚢</div>
+                        <h3>Rodofluvial Região Norte</h3>
+                        <p>Integração de balsas com monitoramento via satélite em tempo real para Manaus (AM), Belém
+                            (PA), Porto Velho (RO) e Macapá (AP).</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="contato" class="contato-section">
+            <div class="container contato-box">
+                <div>
+                    <span class="badge">Suporte Imediato</span>
+                    <h2 class="section-title">Fale com Nossa Torre de Operações</h2>
+                    <p>Atendimento dedicado a motoristas, embarcadores e clientes em trânsito.</p>
+                </div>
+
+                <form class="form-suporte" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="47b2d5b5-74e0-4f42-8499-b7408c00efed">
+                    <input type="hidden" name="subject" value="Novo Contato via Site - TransLog">
+                    <input type="text" name="nome" placeholder="Seu nome" required>
+                    <input type="email" name="email" placeholder="Seu e-mail" required>
+                    <textarea name="mensagem" rows="3" placeholder="Como podemos ajudar com sua carga?"
+                        required></textarea>
+                    <button type="submit" class="btn-primary">Enviar Mensagem</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+
+    <footer>
+        <div class="container"
+            style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+            <div>
+                <a href="#inicio" class="logo" style="font-size: 22px;">Trans<span>Log</span></a>
+                <p style="margin-top: 8px; font-size: 13px;">TransLog Express S.A. • CNPJ: 45.892.104/0001-92</p>
+                <p style="font-size: 12px; color: #64748B;">Matriz Operacional: Salvador - BA | Filiais em SP, RJ, PR e
+                    AM</p>
+            </div>
+            <div style="text-align: right;">
+                <p style="color: #CBD5E1; font-weight: 600;">Central de Cargas: (71) 98476-5758</p>
+                <p style="font-size: 12px; margin-top: 4px;">© 2026 TransLog Express. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => navLinks.classList.toggle('ativo'));
+
+        const cidadesRodoviarias = {
+            "SP": { nome: "São Paulo (SP)", lat: -23.5505, lng: -46.6333 },
+            "RJ": { nome: "Rio de Janeiro (RJ)", lat: -22.9068, lng: -43.1729 },
+            "BH": { nome: "Belo Horizonte (MG)", lat: -19.9167, lng: -43.9345 },
+            "SSA": { nome: "Salvador (BA)", lat: -12.9777, lng: -38.5016 },
+            "REC": { nome: "Recife (PE)", lat: -8.0476, lng: -34.8770 },
+            "FOR": { nome: "Fortaleza (CE)", lat: -3.7319, lng: -38.5267 },
+            "CWB": { nome: "Curitiba (PR)", lat: -25.4284, lng: -49.2733 },
+            "POA": { nome: "Porto Alegre (RS)", lat: -30.0346, lng: -51.2177 },
+            "BSB": { nome: "Brasília (DF)", lat: -15.7975, lng: -47.8919 },
+            "GYN": { nome: "Goiânia (GO)", lat: -16.6869, lng: -49.2648 },
+            "CGB": { nome: "Cuiabá (MT)", lat: -15.6014, lng: -56.0979 }
+        };
+
+        const portosFluviais = {
+            "BEL": { nome: "Porto de Belém (PA)", lat: -1.4558, lng: -48.5039 },
+            "STM": { nome: "Porto de Santarém (PA)", lat: -2.4431, lng: -54.7083 },
+            "MAO": { nome: "Porto de Manaus (AM)", lat: -3.1386, lng: -60.0249 },
+            "PVH": { nome: "Porto Velho (RO)", lat: -8.7619, lng: -63.9039 },
+            "MCP": { nome: "Porto de Macapá (AP)", lat: -0.0528, lng: -51.1818 }
+        };
+
+        const hidroviasReais = {
+            "BEL-MAO": [
+                [-1.4558, -48.5039], [-1.7200, -49.7500], [-1.7800, -51.8000],
+                [-2.1500, -53.5000], [-2.4431, -54.7083], [-1.9000, -55.5100],
+                [-2.6200, -56.7300], [-3.1400, -58.4400], [-3.1386, -60.0249]
+            ],
+            "PVH-MAO": [
+                [-8.7619, -63.9039], [-7.5400, -63.0200], [-5.8000, -61.3000],
+                [-4.3000, -59.9000], [-3.3800, -58.9000], [-3.1386, -60.0249]
+            ]
+        };
+
+        let modalAtual = "rodoviario";
+        let map = null;
+        let routeLayer = null;
+        let markersLayer = null;
+        let distanciaCalculadaKm = 1960;
+        let tempoCalculadoHoras = 30;
+
+        function inicializarMapa() {
+            map = L.map('mapaLogistica', {
+                center: [-14.235, -51.925],
+                zoom: 4,
+                zoomControl: true
+            });
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 18,
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            markersLayer = L.layerGroup().addTo(map);
+            routeLayer = L.layerGroup().addTo(map);
+
+            setTimeout(() => { map.invalidateSize(); }, 300);
+        }
+
+        function trocarModal(modal) {
+            modalAtual = modal;
+            const btnRodo = document.getElementById('btnModalRodoviario');
+            const btnFlu = document.getElementById('btnModalFluvial');
+            const hudModal = document.getElementById('hudModal');
+
+            if (modal === 'rodoviario') {
+                btnRodo.classList.add('active');
+                btnFlu.classList.remove('active');
+                hudModal.innerText = "MODAL: RODOVIÁRIO (ROTA REAL BR)";
+                document.getElementById('lblOrigem').innerText = "Cidade de Origem";
+                document.getElementById('lblDestino').innerText = "Cidade de Destino";
+                popularSelects(cidadesRodoviarias, "SP", "SSA");
+            } else {
+                btnFlu.classList.add('active');
+                btnRodo.classList.remove('active');
+                hudModal.innerText = "MODAL: BACIA RODOFLUVIAL AMAZÔNICA";
+                document.getElementById('lblOrigem').innerText = "Porto de Embarque";
+                document.getElementById('lblDestino').innerText = "Porto de Descarga";
+                popularSelects(portosFluviais, "BEL", "MAO");
+            }
+            tracarRotaReal();
+        }
+
+        function popularSelects(dados, defOrig, defDest) {
+            const selOrig = document.getElementById('selectOrigem');
+            const selDest = document.getElementById('selectDestino');
+            selOrig.innerHTML = "";
+            selDest.innerHTML = "";
+
+            for (const [key, item] of Object.entries(dados)) {
+                selOrig.innerHTML += `<option value="${key}">${item.nome}</option>`;
+                selDest.innerHTML += `<option value="${key}">${item.nome}</option>`;
+            }
+
+            selOrig.value = defOrig;
+            selDest.value = defDest;
+        }
+
+        async function tracarRotaReal() {
+            if (!map) return;
+            map.invalidateSize();
+
+            const kOrig = document.getElementById('selectOrigem').value;
+            const kDest = document.getElementById('selectDestino').value;
+            const base = modalAtual === 'rodoviario' ? cidadesRodoviarias : portosFluviais;
+
+            if (!base[kOrig] || !base[kDest]) return;
+
+            const pOrig = base[kOrig];
+            const pDest = base[kDest];
+
+            markersLayer.clearLayers();
+            routeLayer.clearLayers();
+
+            const cor = modalAtual === 'rodoviario' ? '#00FF66' : '#00E5FF';
+            const simbolo = modalAtual === 'rodoviario' ? '🚛' : '⚓';
+
+            const criarIcone = (texto) => L.divIcon({
+                className: 'custom-map-pin',
+                html: `<div class="pin-pulse" style="background:${cor}"></div><span class="pin-label">${simbolo} ${texto}</span>`,
+                iconSize: [30, 30]
+            });
+
+            markersLayer.addLayer(L.marker([pOrig.lat, pOrig.lng], { icon: criarIcone('ORIGEM') }));
+            markersLayer.addLayer(L.marker([pDest.lat, pDest.lng], { icon: criarIcone('DESTINO') }));
+
+            if (kOrig === kDest) {
+                document.getElementById('hudKm').innerText = "SELECIONE PONTOS DIFERENTES";
+                return;
+            }
+
+            if (modalAtual === 'rodoviario') {
+                document.getElementById('hudKm').innerText = "CONSULTANDO ASFALTO...";
+                try {
+                    const urlOSRM = `https://router.project-osrm.org/route/v1/driving/${pOrig.lng},${pOrig.lat};${pDest.lng},${pDest.lat}?overview=full&geometries=geojson`;
+                    const res = await fetch(urlOSRM);
+                    const data = await res.json();
+
+                    if (data.routes && data.routes.length > 0) {
+                        const rota = data.routes[0];
+                        distanciaCalculadaKm = Math.round(rota.distance / 1000);
+                        tempoCalculadoHoras = Math.round(rota.duration / 3600);
+
+                        const coords = rota.geometry.coordinates.map(c => [c[1], c[0]]);
+                        const linha = L.polyline(coords, { color: cor, weight: 5, opacity: 0.95 });
+
+                        routeLayer.addLayer(linha);
+                        map.fitBounds(linha.getBounds(), { padding: [40, 40] });
+                        document.getElementById('hudKm').innerText = `RODOVIAS REAIS: ${distanciaCalculadaKm.toLocaleString('pt-BR')} KM`;
+                        return;
+                    }
+                } catch (e) {
+                    console.warn(e);
+                }
+            }
+
+            document.getElementById('hudKm').innerText = "TRAÇANDO CALHA FLUVIAL...";
+            const chaveRota = `${kOrig}-${kDest}`;
+            const chaveInversa = `${kDest}-${kOrig}`;
+            let pontosHidrovia = null;
+
+            if (hidroviasReais[chaveRota]) {
+                pontosHidrovia = hidroviasReais[chaveRota];
+            } else if (hidroviasReais[chaveInversa]) {
+                pontosHidrovia = [...hidroviasReais[chaveInversa]].reverse();
+            } else {
+                pontosHidrovia = [
+                    [pOrig.lat, pOrig.lng],
+                    [(pOrig.lat + pDest.lat) / 2 - 0.35, (pOrig.lng + pDest.lng) / 2 + 0.6],
+                    [pDest.lat, pDest.lng]
+                ];
+            }
+
+            const linhaFluvial = L.polyline(pontosHidrovia, {
+                color: '#00E5FF',
+                weight: 5,
+                opacity: 0.95,
+                dashArray: '10, 10'
+            });
+
+            routeLayer.addLayer(linhaFluvial);
+            map.fitBounds(linhaFluvial.getBounds(), { padding: [40, 40] });
+
+            if ((kOrig === 'BEL' && kDest === 'MAO') || (kOrig === 'MAO' && kDest === 'BEL')) {
+                distanciaCalculadaKm = 1680;
+                tempoCalculadoHoras = 76;
+            } else if ((kOrig === 'PVH' && kDest === 'MAO') || (kOrig === 'MAO' && kDest === 'PVH')) {
+                distanciaCalculadaKm = 1050;
+                tempoCalculadoHoras = 48;
+            } else {
+                distanciaCalculadaKm = 850;
+                tempoCalculadoHoras = 38;
+            }
+
+            const milhasNauticas = Math.round(distanciaCalculadaKm / 1.852);
+            document.getElementById('hudKm').innerText = `CALHA FLUVIAL: ${distanciaCalculadaKm} KM (${milhasNauticas} NM)`;
+        }
+
+        function processarCalculo() {
+            const kOrig = document.getElementById('selectOrigem').value;
+            const kDest = document.getElementById('selectDestino').value;
+            const base = modalAtual === 'rodoviario' ? cidadesRodoviarias : portosFluviais;
+            const pOrig = base[kOrig];
+            const pDest = base[kDest];
+
+            if (kOrig === kDest) {
+                alert('Atenção: A origem e o destino precisam ser diferentes!');
+                return;
+            }
+
+            const peso = parseFloat(document.getElementById('pesoCarga').value);
+            const nf = parseFloat(document.getElementById('valorCarga').value);
+            const perfil = document.getElementById('tipoVeiculo').value;
+
+            const custoKm = modalAtual === 'rodoviario' ? 0.00118 : 0.00078;
+            let fretePeso = peso * (1.25 + (distanciaCalculadaKm * custoKm));
+            let adValorem = nf * 0.0030;
+            let gris = nf * 0.0015;
+            let taxas = modalAtual === 'rodoviario' ? (distanciaCalculadaKm / 100) * 22.00 : 450.00;
+
+            let mult = 1.0;
+            if (perfil === 'dedicado') mult = 1.35;
+            if (perfil === 'refrigerado') mult = 1.50;
+
+            let total = (fretePeso + adValorem + gris + taxas) * mult;
+            const dias = Math.max(1, Math.ceil(tempoCalculadoHoras / 18));
+            const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+            document.getElementById('extratoResultado').style.display = 'block';
+            document.getElementById('resTituloRota').innerText = `${pOrig.nome} ➔ ${pDest.nome}`;
+
+            document.getElementById('cardDistancia').innerText = modalAtual === 'rodoviario'
+                ? `${distanciaCalculadaKm.toLocaleString('pt-BR')} km de asfalto`
+                : `${distanciaCalculadaKm.toLocaleString('pt-BR')} km (~${Math.round(distanciaCalculadaKm / 1.852)} Milhas Náuticas)`;
+
+            document.getElementById('cardTempo').innerText = `${tempoCalculadoHoras}h de trânsito (~${dias} dias úteis)`;
+            document.getElementById('cardPedagios').innerText = modalAtual === 'rodoviario'
+                ? `${Math.round(distanciaCalculadaKm / 120)} Praças de Pedágio`
+                : '2 Terminais de Atracação Portuária';
+
+            document.getElementById('valFretePeso').innerText = brl(fretePeso * mult);
+            document.getElementById('valAdVal').innerText = brl(adValorem);
+            document.getElementById('valGris').innerText = brl(gris);
+            document.getElementById('valTaxas').innerText = brl(taxas);
+            document.getElementById('valTotalFinal').innerText = brl(total);
+
+            document.getElementById('hiddenCotacaoDados').value = `
+                COTAÇÃO TRANSLOG - MODAL: ${modalAtual.toUpperCase()}
+                ROTA: ${pOrig.nome} -> ${pDest.nome}
+                DISTÂNCIA: ${distanciaCalculadaKm} km
+                PRAZO ESTIMADO: ${tempoCalculadoHoras} horas (${dias} dias úteis)
+                PESO: ${peso} kg | VALOR CARGA: ${brl(nf)}
+                VALOR TOTAL DO FRETE: ${brl(total)}
+            `;
+
+            document.getElementById('extratoResultado').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function executarRastreio() {
+            const input = document.getElementById('codigo-rastreio').value.trim().toUpperCase();
+            const box = document.getElementById('resultado-rastreio');
+            if (!input) return alert('Por favor, informe um código de rastreamento.');
+
+            box.style.display = 'block';
+            if (input === 'TL1001BR') {
+                box.innerHTML = `
+                    <div style="border-left: 3px solid var(--neon-green); padding-left: 12px;">
+                        <span style="color: var(--neon-green); font-weight: bold;">● CARGA RODOVIÁRIA EM TRÂNSITO</span>
+                        <h4 style="margin: 4px 0;">Volvo FH 540 • Placa: LOG-2026</h4>
+                        <p><strong>Rota:</strong> São Paulo (SP) ➔ Salvador (BA)</p>
+                        <p><strong>Localização Atual:</strong> BR-116 Km 820 (Vitória da Conquista - BA)</p>
+                        <p><strong>Previsão de Entrega:</strong> Amanhã às 14:00h</p>
+                    </div>
+                `;
+            } else if (input === 'TL2026BA') {
+                box.innerHTML = `
+                    <div style="border-left: 3px solid #00E5FF; padding-left: 12px;">
+                        <span style="color: #00E5FF; font-weight: bold;">● CONVOI RODOFLUVIAL RASTREADO VIA SATÉLITE</span>
+                        <h4 style="margin: 4px 0;">Balsa TransLog 08 • Rio Amazonas</h4>
+                        <p><strong>Rota:</strong> Belém (PA) ➔ Manaus (AM)</p>
+                        <p><strong>Localização Atual:</strong> Proximidades de Parintins (AM) • Calado: 4.2m</p>
+                        <p><strong>Previsão de Atracação:</strong> Em 2 dias úteis</p>
+                    </div>
+                `;
+            } else {
+                box.innerHTML = `<span style="color: #ff5555;">Código não localizado. Teste com <strong>TL1001BR</strong> ou <strong>TL2026BA</strong>.</span>`;
+            }
+        }
+
+        window.addEventListener('load', () => {
+            inicializarMapa();
+            popularSelects(cidadesRodoviarias, "SP", "SSA");
+            tracarRotaReal();
+        });
+    </script>
+</body>
+
+</html>
