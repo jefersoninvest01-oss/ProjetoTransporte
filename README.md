@@ -2,6 +2,14 @@
 
 Aplicação web desenvolvida para apresentação de serviços de transporte de cargas, simulação interativa de rotas rodoviárias e rodofluviais nas 27 Unidades Federativas do Brasil e gerenciamento operacional de motoristas.
 
+Acesse o projeto online: https://github.io
+
+---
+
+## 🖥️ Prévia do Projeto
+
+![Prévia Desktop e Mobile](./IMG/preview.jpg)
+
 ---
 
 ## 📌 Funcionalidades
@@ -37,9 +45,10 @@ Aplicação web desenvolvida para apresentação de serviços de transporte de c
 ## 📂 Estrutura do Projeto
 
 ```text
-translog-express/
+ProjetoTransporte/
 ├── IMG/
-│   └── caminhao-bg.jpg    # Imagem principal da seção Hero
+│   ├── caminhao-bg.jpg    # Imagem principal da seção Hero
+│   └── preview.jpg        # Mockup das versões Desktop e Mobile
 ├── index.html             # Estrutura semântica da aplicação
 ├── styles.css             # Estilização temática e responsividade
 ├── scripts.js             # Lógica de frete, mapa, rastreio e motoristas
@@ -56,6 +65,6 @@ translog-express/
    ```
 2. Acesse a pasta do projeto:
    ```bash
-   cd translog-express
+   cd ProjetoTransporte
    ```
 3. Abra a pasta no **VS Code** e inicie com a extensão **Live Server** (clique com o botão direito em `index.html` ➔ *Open with Live Server*) para habilitar o envio de e-mails e o carregamento das rotas no mapa.
